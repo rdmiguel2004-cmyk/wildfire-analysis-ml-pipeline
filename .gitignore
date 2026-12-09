@@ -1,0 +1,55 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+build/
+dist/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Data and generated outputs
+data/*
+!data/README.md
+logs/
+catboost_info/
+
+# Model artifacts
+*.joblib
+*.pkl
+*.pickle
+*.cbm
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python and test caches
+.pytest_cache/
+.cache/
+*.log
+# Internal development documentation
+AGENTS.md
+TODO.md
+compact/
+planning/

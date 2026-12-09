@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wildfire"
+version = "0.2.0"
+description = "Wildfire dataset analysis and ML pipeline"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pandas",
+    "matplotlib",
+    "scikit-learn",
+    "rasterio",
+    "geopandas",
+    "shapely",
+    "pyyaml",
+    "requests",
+    "requests-cache",
+    "retry-requests",
+    "openmeteo-requests",
+    "holidays",
+    "seaborn"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "mypy",
+    "ruff",
+    "ipykernel",
+    "lightgbm",
+    "xgboost",
+    "ngboost",
+    "shap",
+    "nbformat",
+    "nbclient",
+]
+# Offline demo app (Streamlit + Folium). Install with `pip install -e ".[demo]"`.
+demo = [
+    "streamlit",
+    "folium",
+    "streamlit-folium",
+    "plotly",
+    "shap",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+markers = [
+    "integration: real network calls to Open-Meteo (excluded by default; run with -m integration)",
+    "experiment: opt-in slow modeling experiments on real data (excluded by default; run with -m experiment)",
+]
+# Excluded by default: a plain `pytest tests/` never spends API quota nor runs
+# the heavy modeling experiments. Override with `pytest -m integration` /
+# `pytest -m experiment` (the CLI -m wins over addopts).
+addopts = "-m 'not integration and not experiment'"
